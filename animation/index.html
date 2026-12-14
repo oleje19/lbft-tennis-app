@@ -235,7 +235,7 @@ function doublesGenerate(){
   const chosen=scored[0].p;board.push({court:c+1,match:c+1,a:chosen[0],b:chosen[1]});
  }
  doubles.round++;doubles.board=board;doubles.waiting=waiting;
- active.forEach(n=>doubles.playedCounts[n]=(doubles.playedCounts[n]||0)+1);waiting.forEach(n=>doubles.waitCounts[n]=(doubles.waitCounts[n]||0)+1);
+ active.forEach(n=>{doubles.playedCounts[n]=(doubles.playedCounts[n]||0)+1;doubles.waitCounts[n]=0});waiting.forEach(n=>doubles.waitCounts[n]=(doubles.waitCounts[n]||0)+1);
  board.forEach(m=>{doubles.partnerCounts[doublesPairKey(...m.a)]=(doubles.partnerCounts[doublesPairKey(...m.a)]||0)+1;doubles.partnerCounts[doublesPairKey(...m.b)]=(doubles.partnerCounts[doublesPairKey(...m.b)]||0)+1;for(const x of m.a)for(const y of m.b)doubles.opponentCounts[doublesPairKey(x,y)]=(doubles.opponentCounts[doublesPairKey(x,y)]||0)+1});
  doublesSeconds=doubles.duration*60;doublesClockRender();doublesSave();
 }
